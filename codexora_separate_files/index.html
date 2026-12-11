@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b18">
+  <title>Codexora — Python Code Studio</title>
+  <link rel="icon" type="image/png" href="codexora-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><img src="codexora-icon.png" alt="Codexora logo"><span>CODE<span class="accent">XORA</span></span></a>
+    <span class="status"><i></i> Browser Python Studio</span>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">YOUR IDEAS. YOUR CODE. YOUR NEXT LEVEL.</div>
+      <h1>Build. Run. <span class="gradient">Debug.</span></h1>
+      <p>A friendly Python workspace that helps you run code and understand common errors.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel editor-panel">
+        <div class="panel-head"><div><span class="dot purple"></span> <b>Code editor</b></div><span class="muted">main.py</span></div>
+        <textarea id="code" spellcheck="false" aria-label="Python code editor"># Welcome to Codexora!
+name = "Coder"
+print("Hello,", name)
+
+for number in range(1, 4):
+    print("Level", number)</textarea>
+        <div class="actions">
+          <button id="runBtn" class="primary">▶ Run Python</button>
+          <button id="debugBtn" class="secondary">✦ Debug my code</button>
+          <button id="clearBtn" class="ghost">Clear</button>
+        </div>
+      </div>
+      <div class="right-column">
+        <section class="panel output-panel">
+          <div class="panel-head"><b>Output</b><span class="muted" id="runStatus">Ready</span></div>
+          <pre id="output">Your program output will appear here…</pre>
+        </section>
+        <section class="panel debug-panel">
+          <div class="panel-head"><b>Debug assistant</b><span class="tag">CODEXORA TIPS</span></div>
+          <div id="debugResult" class="debug-content">Click <b>Debug my code</b> to check for common Python mistakes and get suggestions.</div>
+        </section>
+      </div>
+    </section>
+    <section class="feature-row">
+      <div><strong>01</strong><span><b>Run Python</b><small>Execute Python in your browser</small></span></div>
+      <div><strong>02</strong><span><b>Understand errors</b><small>Get beginner-friendly hints</small></span></div>
+      <div><strong>03</strong><span><b>Learn by trying</b><small>Edit, run, and experiment</small></span></div>
+    </section>
+    <p class="notice">Runs with Pyodide in your browser. An internet connection is needed the first time Python loads. MicroPython hardware modules such as <code>machine</code> and GPIO are not emulated here.</p>
+  </main>
+  <footer>© 2026 Codexora · Made for curious minds</footer>
+</body>
+</html>
